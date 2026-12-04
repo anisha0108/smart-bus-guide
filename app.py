@@ -12,6 +12,7 @@ def get_db_connection():
 
 
 # Create database and bus table
+
 def create_database():
     conn = get_db_connection()
 
@@ -25,6 +26,27 @@ def create_database():
             arrival TEXT NOT NULL
         )
     """)
+
+    # Insert sample buses only if the database is empty
+    count = conn.execute(
+        "SELECT COUNT(*) FROM buses"
+    ).fetchone()[0]
+
+    if count == 0:
+        sample_buses = [
+            ("MSRTC Bus 101", "Baramati", "Pune", "06:00 AM", "09:00 AM"),
+            ("MSRTC Bus 102", "Baramati", "Pune", "08:00 AM", "11:00 AM"),
+            ("MSRTC Bus 103", "Baramati", "Indapur", "07:30 AM", "08:30 AM"),
+            ("MSRTC Bus 104", "Baramati", "Daund", "09:00 AM", "10:00 AM"),
+            ("MSRTC Bus 105", "Baramati", "Phaltan", "10:00 AM", "11:30 AM"),
+            ("MSRTC Bus 106", "Baramati", "Pune", "02:00 PM", "05:00 PM")
+        ]
+
+        conn.executemany("""
+            INSERT INTO buses
+            (bus_name, source, destination, departure, arrival)
+            VALUES (?, ?, ?, ?, ?)
+        """, sample_buses)
 
     conn.commit()
     conn.close()
