@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+bus.db
+.env
+venv/
+.venv/

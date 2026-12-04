@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Baramati Smart Bus Guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Baramati Smart Bus Guide</h1>
+        <p>Your journey starts here!</p>
+    </header>
+
+    <main>
+        <h2>Find Your Bus</h2>
+
+        <form action="/" method="GET">
+            <input
+                type="text"
+                name="destination"
+                placeholder="Enter destination"
+                value="{{ destination }}"
+                required
+            >
+            <button type="submit">Search Bus</button>
+        </form>
+
+        <h2>Available Bus Information</h2>
+
+        {% if buses %}
+            {% for bus in buses %}
+                <div class="bus-card">
+                    <h3>{{ bus['bus_name'] }}</h3>
+                    <p>From: {{ bus['source'] }}</p>
+                    <p>To: {{ bus['destination'] }}</p>
+                    <p>Departure: {{ bus['departure'] }}</p>
+                    <p>Arrival: {{ bus['arrival'] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No buses found for this destination.</p>
+        {% endif %}
+
+        <p class="note">
+            Timings shown during development are sample data.
+            Verify official bus timings before public use.
+        </p>
+    </main>
+
+</body>
+</html>
