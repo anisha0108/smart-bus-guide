@@ -113,7 +113,21 @@ def add_bus():
     conn.close()
 
     return redirect(url_for("admin"))
+# Delete bus
+@app.route("/delete_bus/<int:bus_id>", methods=["POST"])
+def delete_bus(bus_id):
 
+    conn = get_db_connection()
+
+    conn.execute(
+        "DELETE FROM buses WHERE id = ?",
+        (bus_id,)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect(url_for("admin"))
 
 if __name__ == "__main__":
     create_database()

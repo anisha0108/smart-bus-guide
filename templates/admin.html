@@ -49,6 +49,15 @@
         <th>Destination</th>
         <th>Departure</th>
         <th>Arrival</th>
+        <td>
+    <form method="POST"
+          action="{{ url_for('delete_bus', bus_id=bus['id']) }}"
+          onsubmit="return confirm('Delete this bus?');">
+
+        <button type="submit">Delete</button>
+
+    </form>
+</td>
     </tr>
 
     {% for bus in buses %}
