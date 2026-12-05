@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
 
 app = Flask(__name__)
@@ -76,6 +76,43 @@ def home():
         buses=buses,
         destination=destination
     )
+
+# Admin Dashboard
+@app.route("/admin")
+def admin():
+    conn = get_db_connection()
+
+    buses = conn.execute(
+        "SELECT * FROM buses ORDER BY id DESC"
+    ).fetchall()
+
+    conn.close()
+
+    return render_template("admin.html", buses=buses)
+
+
+# Add new bus
+@app.route("/add_bus", methods=["POST"])
+def add_bus():
+
+    bus_name = request.form["bus_name"]
+    source = request.form["source"]
+    destination = request.form["destination"]
+    departure = request.form["departure"]
+    arrival = request.form["arrival"]
+
+    conn = get_db_connection()
+
+    conn.execute("""
+        INSERT INTO buses
+        (bus_name, source, destination, departure, arrival)
+        VALUES (?, ?, ?, ?, ?)
+    """, (bus_name, source, destination, departure, arrival))
+
+    conn.commit()
+    conn.close()
+
+    return redirect(url_for("admin"))
 
 
 if __name__ == "__main__":
